@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sovereign Administrator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .sidebar {
+      width: 230px;
+      background-color: #5a1e1e;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      color: white;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sidebar a {
+      color: white;
+      display: block;
+      padding: 10px 20px;
+      text-decoration: none;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background-color: #7a2c2c;
+      border-radius: 5px;
+    }
+    .content {
+      margin-left: 240px;
+      padding: 20px;
+    }
+    .navbar {
+      background-color: #fff;
+      border-bottom: 1px solid #ddd;
+    }
+    .btn-maroon {
+      background-color: #5a1e1e;
+      color: white;
+    }
+    .btn-maroon:hover {
+      background-color: #7a2c2c;
+      color: white;
+    }
+    .btn-edit {
+      background-color: #ffc107;
+      color: #000;
+    }
+    .btn-delete {
+      background-color: #dc3545;
+      color: #fff;
+    }
+    .badge-belum {
+      background-color: #ffc107;
+      color: #000;
+    }
+    .badge-lunas {
+      background-color: #198754;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h5 class="text-center mb-4 fw-bold">Sovereign Administrator</h5>
+      <a href="index.html"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+      <a href="mobil.html"><i class="bi bi-car-front me-2"></i>Data Mobil</a>
+      <a href="fasilitas.html"><i class="bi bi-wrench-adjustable me-2"></i>Fasilitas Mobil</a>
+      <a href="pesanan.html" class="active"><i class="bi bi-receipt me-2"></i>Pesanan</a>
+      <a href="peminjaman.html"><i class="bi bi-clock-history me-2"></i>Proses Peminjaman</a>
+      <a href="transaksi.html"><i class="bi bi-wallet2 me-2"></i>Transaksi</a>
+      <a href="user.html"><i class="bi bi-people me-2"></i>User</a>
+    </div>
+    <div class="p-3">
+      <a href="login.html" class="btn btn-outline-light btn-sm w-100">
+        <i class="bi bi-box-arrow-left me-1"></i>Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top" style="margin-left:240px;">
+    <div class="container-fluid justify-content-end">
+      <div class="dropdown me-3">
+        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark" data-bs-toggle="dropdown">
+          <i class="bi bi-person-circle me-1"></i>Admin
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person-lines-fill me-2"></i>Profile</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="content mt-5 pt-3">
+    <h3 class="fw-bold mb-4 text-dark">Pesanan</h3>
+
+    <!-- Form Tambah/Edit Pesanan -->
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="fw-bold text-dark mb-0" id="formTitle">Tambah Pesanan</h6>
+      </div>
+      <div class="card-body">
+        <form id="formPesanan">
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <label class="form-label">Nama Pemesan</label>
+              <input type="text" id="namaPemesan" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Mobil</label>
+              <select id="mobil" class="form-select" required>
+                <option value="" data-harga="0">-- Pilih Mobil --</option>
+                <option value="Avanza" data-harga="400000">Avanza - Rp400.000/hari</option>
+                <option value="Xenia" data-harga="350000">Xenia - Rp350.000/hari</option>
+                <option value="Innova" data-harga="500000">Innova - Rp500.000/hari</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Tanggal Pesan</label>
+              <input type="date" id="tanggalPesan" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-3">
+              <label class="form-label">Lama Sewa (Hari)</label>
+              <input type="number" id="lamaSewa" class="form-control" min="1" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Status Pembayaran</label>
+              <select id="statusBayar" class="form-select" required>
+                <option value="Belum Bayar" selected>Belum Bayar</option>
+                <option value="Lunas">Lunas</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Metode Pembayaran</label>
+              <select id="metodeBayar" class="form-select" required>
+                <option value="Cash">Cash</option>
+                <option value="QRIS">QRIS</option>
+                <option value="Transfer">Transfer</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Total Bayar</label>
+              <input type="text" id="totalBayar" class="form-control" readonly>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-maroon">Simpan Pesanan</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Laporan Pemasukan -->
+    <div class="mb-3">
+      <h5>Total Pemasukan: Rp <span id="totalPemasukan">0</span></h5>
+    </div>
+
+    <!-- Tabel Daftar Pesanan -->
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="fw-bold text-dark mb-0">Daftar Pesanan</h6>
+      </div>
+      <div class="card-body">
+        <table class="table table-hover align-middle" id="tabelPesanan">
+          <thead class="table-secondary">
+            <tr>
+              <th>No</th>
+              <th>Nama Pemesan</th>
+              <th>Mobil</th>
+              <th>Tanggal Pesan</th>
+              <th>Lama Sewa</th>
+              <th>Total Bayar</th>
+              <th>Status Pembayaran</th>
+              <th>Metode Bayar</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Data akan muncul di sini -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const formPesanan = document.getElementById('formPesanan');
+    const tabelPesanan = document.getElementById('tabelPesanan').querySelector('tbody');
+    const totalBayarInput = document.getElementById('totalBayar');
+    const totalPemasukanEl = document.getElementById('totalPemasukan');
+
+    let pesananList = [];
+
+    // Update Total Bayar otomatis
+    function updateTotalBayar() {
+      const mobilSelect = document.getElementById('mobil');
+      const harga = parseInt(mobilSelect.selectedOptions[0].dataset.harga || 0);
+      const lamaSewa = parseInt(document.getElementById('lamaSewa').value || 0);
+      totalBayarInput.value = lamaSewa > 0 ? harga * lamaSewa : '';
+    }
+
+    document.getElementById('mobil').addEventListener('change', updateTotalBayar);
+    document.getElementById('lamaSewa').addEventListener('input', updateTotalBayar);
+
+    // Render tabel
+    function renderTable() {
+      tabelPesanan.innerHTML = '';
+      let totalPemasukan = 0;
+      pesananList.forEach((p, index) => {
+        totalPemasukan += p.totalBayar;
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${p.nama}</td>
+          <td>${p.mobil}</td>
+          <td>${p.tanggal}</td>
+          <td>${p.lamaSewa}</td>
+          <td>Rp ${p.totalBayar.toLocaleString()}</td>
+          <td><span class="badge ${p.status === 'Belum Bayar' ? 'badge-belum' : 'badge-lunas'}">${p.status}</span></td>
+          <td>${p.metode}</td>
+          <td>
+            <button class="btn btn-edit btn-sm me-1" onclick="editPesanan(${index})">Edit</button>
+            <button class="btn btn-delete btn-sm" onclick="hapusPesanan(${index})">Hapus</button>
+          </td>
+        `;
+        tabelPesanan.appendChild(row);
+      });
+      totalPemasukanEl.textContent = totalPemasukan.toLocaleString();
+    }
+
+    // Simpan pesanan
+    formPesanan.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('namaPemesan').value;
+      const mobilSelect = document.getElementById('mobil');
+      const mobil = mobilSelect.value;
+      const harga = parseInt(mobilSelect.selectedOptions[0].dataset.harga || 0);
+      const tanggal = document.getElementById('tanggalPesan').value;
+      const lamaSewa = parseInt(document.getElementById('lamaSewa').value);
+      const status = document.getElementById('statusBayar').value;
+      const metode = document.getElementById('metodeBayar').value;
+      const totalBayar = harga * lamaSewa;
+
+      if (formPesanan.dataset.editIndex) {
+        const index = parseInt(formPesanan.dataset.editIndex);
+        pesananList[index] = { nama, mobil, tanggal, lamaSewa, status, metode, totalBayar };
+        delete formPesanan.dataset.editIndex;
+      } else {
+        pesananList.push({ nama, mobil, tanggal, lamaSewa, status, metode, totalBayar });
+      }
+
+      formPesanan.reset();
+      totalBayarInput.value = '';
+      renderTable();
+    });
+
+    // Edit pesanan
+    function editPesanan(index) {
+      const p = pesananList[index];
+      document.getElementById('namaPemesan').value = p.nama;
+      document.getElementById('mobil').value = p.mobil;
+      document.getElementById('tanggalPesan').value = p.tanggal;
+      document.getElementById('lamaSewa').value = p.lamaSewa;
+      document.getElementById('statusBayar').value = p.status;
+      document.getElementById('metodeBayar').value = p.metode;
+      updateTotalBayar();
+      formPesanan.dataset.editIndex = index;
+    }
+
+    // Hapus pesanan
+    function hapusPesanan(index) {
+      if (confirm('Yakin ingin menghapus pesanan ini?')) {
+        pesananList.splice(index, 1);
+        renderTable();
+      }
+    }
+  </script>
+</body>
+</html>
